@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="calculator">
+    <!-- Display for input and output -->
+    <input type="text" id="display" disabled />
+
+    <div class="buttons">
+      <!-- Control and operator buttons -->
+      <button data-key="Escape" onclick="clearDisplay()">C</button> <!-- Clear -->
+      <button data-key="Backspace" onclick="deleteLast()">⌫</button> <!-- Delete last character -->
+      <button data-key="%" onclick="appendValue('%')">%</button> <!-- Modulus -->
+      <button data-key="/" onclick="appendValue('/')">÷</button> <!-- Division -->
+
+      <!-- Numbers and operators -->
+      <button data-key="7" onclick="appendValue('7')">7</button>
+      <button data-key="8" onclick="appendValue('8')">8</button>
+      <button data-key="9" onclick="appendValue('9')">9</button>
+      <button data-key="*" onclick="appendValue('*')">×</button>
+
+      <button data-key="4" onclick="appendValue('4')">4</button>
+      <button data-key="5" onclick="appendValue('5')">5</button>
+      <button data-key="6" onclick="appendValue('6')">6</button>
+      <button data-key="-" onclick="appendValue('-')">−</button>
+
+      <button data-key="1" onclick="appendValue('1')">1</button>
+      <button data-key="2" onclick="appendValue('2')">2</button>
+      <button data-key="3" onclick="appendValue('3')">3</button>
+      <button data-key="+" onclick="appendValue('+')">+</button>
+
+      <button data-key="0" onclick="appendValue('0')">0</button>
+      <button data-key="." onclick="appendValue('.')">.</button>
+      <button data-key="Enter" onclick="calculate()" class="equal">=</button> <!-- Evaluate -->
+
+      <!-- Scientific functions -->
+      <button onclick="appendValue('(')">(</button>
+      <button onclick="appendValue(')')">)</button>
+      <button onclick="appendFunction('sqrt')">√</button>
+      <button onclick="appendFunction('sin')">sin</button>
+      <button onclick="appendFunction('cos')">cos</button>
+      <button onclick="appendFunction('tan')">tan</button>
+      <button onclick="appendFunction('log')">log</button>
+      <button onclick="appendPi()">π</button>
+    </div>
+
+    <!-- Log section to show input-output history -->
+    <div class="log-container">
+      <div class="log-header">
+        <span>Input-Output Log</span>
+        <button class="clear-log" onclick="clearLog()">Clear Log</button>
+      </div>
+      <div id="log"></div> <!-- Log display area -->
+    </div>
+  </div>
+
+  <script src="script.js"></script> <!-- External JavaScript -->
+</body>
+</html>
